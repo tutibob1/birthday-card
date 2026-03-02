@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎂 Happy Birthday!</title>
+<style>
+  body {
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background: linear-gradient(to top, #fefbd8, #ffccd5);
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 30px;
+    color: #d6336c;
+    font-size: 3em;
+    text-shadow: 2px 2px #fff;
+  }
+
+  .cake {
+    width: 300px;
+    height: 150px;
+    background: pink;
+    border-radius: 15px;
+    margin: 50px auto;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .cake-text {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 22px;
+    color: #d6336c;
+    font-weight: bold;
+  }
+
+  .candle {
+    width: 12px;
+    height: 50px;
+    background: white;
+    position: absolute;
+    bottom: 100%;
+    border-radius: 3px;
+  }
+
+  .flame {
+    width: 12px;
+    height: 12px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -12px;
+    animation: flicker 0.3s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: scaleY(1); opacity:1; }
+    50% { transform: scaleY(1.2); opacity:0.8; }
+    100% { transform: scaleY(1); opacity:1; }
+  }
+
+  button {
+    margin: 10px 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #d6336c;
+    color: white;
+    transition: 0.2s;
+  }
+
+  button:hover { background: #ff2a7a; }
+
+  .heart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 2s forwards;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+  }
+
+  #message {
+    font-size: 26px;
+    margin-top: 20px;
+    color: #d6336c;
+    display: none;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 0;
+    border-radius: 50%;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+  }
+
+  .balloon {
+    position: absolute;
+    bottom: -100px;
+    font-size: 40px;
+    animation: floatBalloon linear forwards;
+  }
+
+  @keyframes floatBalloon {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 Birthday Surprise! 🎉</h1>
+
+<div class="cake" id="cake">
+  <div class="cake-text" id="cakeText">Happy Birthday!</div>
+</div>
+
+<button onclick="addCandle()">Add Candle</button>
+<button onclick="customizeMessage()">Customize Message</button>
+<button onclick="toggleMusic()">Play / Pause Music</button>
+
+<audio id="cheerSound" src="https://www.soundjay.com/human/applause-8.mp3"></audio>
+<audio id="blowSound" src="https://www.soundjay.com/human/blow-1.mp3"></audio>
+<audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+
+<div id="message"></div>
+
+<script>
+const cake = document.getElementById("cake");
+
+// Add candle
+function addCandle() {
+  const candle = document.createElement("div");
+  candle.className = "candle";
+  candle.style.left = Math.random() * (cake.offsetWidth - 15) + "px";
+
+  const flame = document.createElement("div");
+  flame.className = "flame";
+
+  candle.appendChild(flame);
+  cake.appendChild(candle);
+}
+
+// Customize cake message
+function customizeMessage(){
+  const msg = prompt("Enter the birthday message (leave blank for default):", "Happy Birthday!");
+  if(msg) {
+    document.getElementById("cakeText").textContent = msg;
+    document.getElementById("message").textContent = msg;
+  }
+}
+
+// Floating heart
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "💋";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = (window.innerHeight - 100) + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),2000);
+}
+
+// Confetti
+function createConfetti(){
+  for(let i=0;i<50;i++){
+    const conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random()*window.innerWidth + "px";
+    conf.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+    conf.style.width = 5 + Math.random()*10 + "px";
+    conf.style.height = conf.style.width;
+    conf.style.animationDuration = 2 + Math.random()*3 + "s";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),5000);
+  }
+}
+
+// Balloons
+function createBalloon(){
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.textContent = "🎈";
+  balloon.style.left = Math.random() * window.innerWidth + "px";
+  balloon.style.animationDuration = 4 + Math.random()*4 + "s";
+  document.body.appendChild(balloon);
+  setTimeout(()=>balloon.remove(),8000);
+}
+
+// Background music toggle
+function toggleMusic(){
+  const music = document.getElementById("bgMusic");
+  if(music.paused) music.play();
+  else music.pause();
+}
+
+// Blow detection
+navigator.mediaDevices.getUserMedia({ audio: true })
+  .then(stream => {
+    const audioContext = new AudioContext();
+    const mic = audioContext.createMediaStreamSource(stream);
+    const analyser = audioContext.createAnalyser();
+    analyser.fftSize = 256;
+    mic.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+
+    function detectBlow() {
+      analyser.getByteFrequencyData(data);
+      const sum = data.reduce((a,b)=>a+b,0);
+      if(sum > 12000){ // adjust sensitivity
+        blowCandles();
+      }
+      requestAnimationFrame(detectBlow);
+    }
+    detectBlow();
+  });
+
+// Blow candles & celebration
+function blowCandles(){
+  const flames = document.querySelectorAll(".flame");
+  if(flames.length === 0) return;
+
+  flames.forEach(f => f.style.display = "none");
+
+  document.getElementById("cheerSound").play();
+  document.getElementById("blowSound").play();
+
+  for(let i=0;i<15;i++){ createHeart(); }
+  createConfetti();
+
+  // Launch balloons
+  for(let i=0;i<10;i++){ setTimeout(createBalloon, i*300); }
+
+  const msg = document.getElementById("message");
+  msg.style.display = "block";
+}
+</script>
+
+</body>
+</html>
